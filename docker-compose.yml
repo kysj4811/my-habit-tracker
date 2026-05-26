@@ -1,7 +1,26 @@
 version: '3.8'
 
 services:
+  # 1. 웹 서버 상자 (우리 화면)
   web:
     build: .
     ports:
-      - "8080:80" # 내 컴퓨터의 8080번 포트로 접속하면 Docker 안의 80번으로 연결해줘!
+      - "8080:80"
+    depends_on:
+      - db # DB 상자가 먼저 켜져야 웹이 켜짐
+
+  # 2. 데이터베이스 상자 (진짜 냉장고)
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: user123
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: habitdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data: # 컨테이너를 껐다 켜도 데이터가 안 사라지게 저장하는 공간
