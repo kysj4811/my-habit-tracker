@@ -1,0 +1,21 @@
+name: Deploy to Render
+
+on:
+  push:
+    branches: [ master ] # 우리가 사용 중인 master 브랜치에 코드가 올라오면 실행!
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Simple Build Test
+        run: echo "코드가 무사히 로봇에게 전달되었습니다. 배포를 시작합니다!"
+
+      # 여기서 Render에게 "새 코드가 왔으니 배포해!"라고 신호를 보냅니다.
+      - name: Deploy to Render
+        run: |
+          curl $(build_url) 
+          # 실제 Render의 Deploy Hook URL을 여기에 넣게 됩니다.
