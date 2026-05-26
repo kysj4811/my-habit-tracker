@@ -1,0 +1,7 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80" # 내 컴퓨터의 8080번 포트로 접속하면 Docker 안의 80번으로 연결해줘!
